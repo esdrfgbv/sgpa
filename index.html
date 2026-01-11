@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SGPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>SGPA Calculator</h2>
+
+        <label>Number of Subjects:</label>
+        <input type="number" id="numSubjects" min="1">
+
+        <label>Do you have 1-credit CLAD subject?</label>
+        <select id="hasClad">
+            <option value="">--Select--</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <button onclick="generateTable()">Proceed</button>
+
+        <table id="subjectTable" class="hidden">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>S1</th>
+                    <th>S2</th>
+                    <th>LE</th>
+                    <th>Lab / CE Marks (0–100)</th>
+                    <th>Credits</th>
+                    <th>Final GP</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+
+        <div id="cladDiv" class="hidden">
+            <label>1 Credit CLAD Grade</label>
+            <select id="oneCredit">
+                <option value="">--Select--</option>
+                <option value="10">O</option>
+                <option value="9">A+</option>
+                <option value="8">A</option>
+                <option value="7">B+</option>
+                <option value="6">B</option>
+                <option value="5">C</option>
+            </select>
+        </div>
+
+        <button id="calcBtn" class="hidden" onclick="calculateSGPA()">
+            Calculate SGPA
+        </button>
+
+        <div id="result">
+            <p id="totalCredits"></p>
+            <p id="cgp"></p>
+            <p id="sgpa"></p>
+        </div>
+
+        <p class="footer">
+            by rnmboy: follow chey bro entertainment plus education mix kotti istam
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
